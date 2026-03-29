@@ -1,0 +1,22 @@
+{
+  "name": "student-btree-management-project",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "npm run build:frontend && node backend/server.js",
+    "backend": "node backend/server.js",
+    "frontend": "npm --prefix frontend run dev",
+    "build:frontend": "npm --prefix frontend run build"
+  },
+  "dependencies": {
+    "bootstrap": "^5.3.8",
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "react-icons": "^5.6.0",
+    "react-scripts": "^5.0.1",
+    "react-toastify": "^11.0.5",
+    "vis-network": "^10.0.2"
+  }
+}
