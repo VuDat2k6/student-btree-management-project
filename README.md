@@ -94,7 +94,7 @@ Open `http://localhost:3001` in your browser.
 ## Example GitHub Run Commands
 
 ```bash
-git clone https://github.com/<your-username>/student-btree-management-project.git
+git clone https://github.com/VuDat2k6/student-btree-management-project.git
 cd student-btree-management-project
 npm install
 npm install --prefix frontend
