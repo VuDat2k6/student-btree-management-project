@@ -20,29 +20,6 @@ export default function ControlPanel({ refreshData, dbStatus }) {
 
   async function handleAdd(e) {
     e.preventDefault();
-
-    if (!form.id.trim()) {
-      toast.error("Mã sinh viên không được để trống");
-      return;
-    }
-    if (!form.fullName.trim()) {
-      toast.error("Họ và tên không được để trống");
-      return;
-    }
-    if (!form.className.trim()) {
-      toast.error("Lớp không được để trống");
-      return;
-    }
-    if (!form.birthYear.trim()) {
-      toast.error("Năm sinh không được để trống");
-      return;
-    }
-    const year = parseInt(form.birthYear, 10);
-    if (isNaN(year) || year < 1900 || year > 2025) {
-      toast.error("Năm sinh phải từ 1900 đến 2025");
-      return;
-    }
-
     try {
       await studentApi.addStudent(form);
       toast.success("Thêm sinh viên thành công");
@@ -54,10 +31,6 @@ export default function ControlPanel({ refreshData, dbStatus }) {
   }
 
   async function handleSearch() {
-    if (!searchQuery.trim()) {
-      toast.warn("Vui lòng nhập từ khóa tìm kiếm");
-      return;
-    }
     try {
       const data = await studentApi.searchStudent(searchType, searchQuery);
       setSearchResults(data.results || []);
@@ -70,10 +43,6 @@ export default function ControlPanel({ refreshData, dbStatus }) {
   }
 
   async function handleDelete() {
-    if (!deleteId.trim()) {
-      toast.warn("Vui lòng nhập mã sinh viên cần xóa");
-      return;
-    }
     try {
       await studentApi.deleteStudent(deleteId);
       toast.success("Xóa sinh viên thành công");
